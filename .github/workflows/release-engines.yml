@@ -51,16 +51,16 @@ jobs:
         include:
           - engine: caissa
             platform: macos-silicon
-            runner: macos-26
+            runner: macos-15
           - engine: clover
             platform: macos-silicon
-            runner: macos-26
+            runner: macos-15
           - engine: ethereal
             platform: macos-silicon
-            runner: macos-26
+            runner: macos-15
           - engine: patricia
             platform: macos-silicon
-            runner: macos-26
+            runner: macos-15
           - engine: caissa
             platform: windows-x86_64
           - engine: patricia
