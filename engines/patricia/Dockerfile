@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # ---- Reproducible pins (override at build time) ----
 ARG PAT_REPO=https://github.com/Adam-Kulju/Patricia
-ARG PAT_REF=main               # tag/branch/SHA
+ARG PAT_REF=5.1                # tag/branch/SHA
 ARG PAT_BIN_NAME=patricia      # produced by 'make -B' in ./engine
 
 # Fetch source
@@ -30,17 +30,21 @@ RUN git rev-parse HEAD > /src/PATRICIA_COMMIT.txt
 # Build (per upstream instructions)
 WORKDIR /src/engine
 RUN set -euo pipefail; \
+    # Portable AVX2 baseline instead of -march=native: the binary must run on
+    # users' CPUs, not just on the build machine.
+    sed -i 's/-march=native/-march=x86-64-v3/g' Makefile; \
     make -B -j"$(nproc)" CXX=g++ CC=gcc; \
-    test -x "./${PAT_BIN_NAME}"; \
+    test -f "./${PAT_BIN_NAME}" && test -x "./${PAT_BIN_NAME}"; \
     file "./${PAT_BIN_NAME}"; \
-    strip "./${PAT_BIN_NAME}" || true
+    strip "./${PAT_BIN_NAME}" || true; \
+    cp "./${PAT_BIN_NAME}" /src/patricia-linux-x86_64
 
 ############################
 # Export stage (artifacts)
 ############################
 FROM scratch AS export
 # Put artifacts at image root so -o type=local,dest=... writes them directly
-COPY --from=builder /src/engine/${PAT_BIN_NAME} /patricia-linux-x86_64
+COPY --from=builder /src/patricia-linux-x86_64  /patricia-linux-x86_64
 COPY --from=builder /src/PATRICIA_COMMIT.txt     /PATRICIA_COMMIT.txt
 
 ############################

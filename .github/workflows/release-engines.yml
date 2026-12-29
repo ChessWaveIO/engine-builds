@@ -24,7 +24,9 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Everything builds on Linux except the Apple-silicon source builds, which
+    # need a real macOS toolchain (see scripts/build_macos_native.sh).
+    runs-on: ${{ matrix.runner || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -47,6 +49,18 @@ jobs:
           - engine: viridithas
             platform: macos-silicon
         include:
+          - engine: caissa
+            platform: macos-silicon
+            runner: macos-14
+          - engine: clover
+            platform: macos-silicon
+            runner: macos-14
+          - engine: ethereal
+            platform: macos-silicon
+            runner: macos-14
+          - engine: patricia
+            platform: macos-silicon
+            runner: macos-14
           - engine: caissa
             platform: windows-x86_64
           - engine: patricia
@@ -376,9 +390,10 @@ jobs:
 
       # The app ends every analysis with `stop`; an engine that ignores it (or
       # does not start at all) is unusable there. Run the real binary on the
-      # Linux runner. GPU builds are skipped: the runner has no GPU.
+      # runner (Linux builds, and the macOS builds made on a macOS runner). GPU
+      # builds are skipped: the runner has no GPU.
       - name: Check the engine starts and honours `stop`
-        if: env.SELECTED == 'true' && (matrix.platform == 'linux-x86_64' && !endsWith(matrix.engine, '-gpu'))
+        if: env.SELECTED == 'true' && (matrix.platform == 'linux-x86_64' || runner.os == 'macOS') && !endsWith(matrix.engine, '-gpu')
         shell: bash
         run: |
           set -euo pipefail
@@ -420,8 +435,8 @@ jobs:
           mkdir -p dist
           (
             cd "out/${VERSION}/${PLATFORM}/${ENGINE}"
-            mapfile -d '' entries < <(find . -mindepth 1 -maxdepth 1 -printf '%P\0' | sort -z)
-            tar -czf "$GITHUB_WORKSPACE/dist/${ENGINE}-${PLATFORM}.tar.gz" "${entries[@]}"
+            # Portable (GNU and BSD userland): every top-level entry, sorted.
+            ls -A | LC_ALL=C sort | tar -czf "$GITHUB_WORKSPACE/dist/${ENGINE}-${PLATFORM}.tar.gz" -T -
           )
 
       - name: Upload build artifact

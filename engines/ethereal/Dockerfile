@@ -38,7 +38,7 @@ RUN if [[ -n "${ETH_EVALFILE_URL}" ]]; then \
       echo "NNUE downloaded: /src/nnue/net.nnue"; \
     fi
 
-# Build (native-tuned "basic" target; static-free for broad glibc compatibility)
+# Build ("basic" target; dynamically linked for broad glibc compatibility)
 # - Classic eval: no EVALFILE/OWNER passed
 # - NNUE eval: pass EVALFILE=/src/nnue/net.nnue
 # - OWNER: optional string embedded via -DLICENSE_OWNER
@@ -47,16 +47,20 @@ RUN set -euo pipefail; \
     EXTRA_VARS="EXE=${ETH_BIN_NAME}"; \
     if [[ -n "${ETH_OWNER}" ]]; then EXTRA_VARS="${EXTRA_VARS} OWNER=${ETH_OWNER}"; fi; \
     if [[ -n "${ETH_EVALFILE_URL}" ]]; then EXTRA_VARS="${EXTRA_VARS} EVALFILE=/src/nnue/net.nnue"; fi; \
+    # Portable AVX2 baseline instead of -march=native: the binary must run on
+    # users' CPUs, not just on the build machine.
+    sed -i 's/-march=native/-march=x86-64-v3/g' makefile; \
     make -B -j"$(nproc)" basic CC=clang ${EXTRA_VARS} ; \
-    test -x "./${ETH_BIN_NAME}" ; \
+    test -f "./${ETH_BIN_NAME}" && test -x "./${ETH_BIN_NAME}" ; \
     file "./${ETH_BIN_NAME}" ; \
-    strip "./${ETH_BIN_NAME}" || true
+    strip "./${ETH_BIN_NAME}" || true ; \
+    cp "./${ETH_BIN_NAME}" /src/ethereal-linux-x86_64
 
 ############################
 # Export stage (artifacts)
 ############################
 FROM scratch AS export
-COPY --from=builder /src/src/${ETH_BIN_NAME}     /ethereal-linux-x86_64
+COPY --from=builder /src/ethereal-linux-x86_64  /ethereal-linux-x86_64
 COPY --from=builder /src/ETHEREAL_COMMIT.txt     /ETHEREAL_COMMIT.txt
 
 ############################

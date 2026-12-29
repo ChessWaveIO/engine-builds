@@ -3,7 +3,7 @@ SHELL := /bin/bash
 # Output dir and build pins
 OUT ?= ../../out/v1.0.0/linux-x86_64/patricia
 MAC_OUT ?= ../../out/v1.0.0/macos-silicon/patricia
-PAT_REF ?= main
+PAT_REF ?= 5.1
 PAT_WINDOWS_RELEASE ?= v1.0.4
 PAT_WINDOWS_ASSET ?= https://github.com/ChessWaveIO/test-engines/releases/download/$(PAT_WINDOWS_RELEASE)/patricia-windows-avx512.zip
 
@@ -42,6 +42,7 @@ macos-silicon: prep
 	if [ "$(OUT)" = "../../out/v1.0.0/linux-x86_64/patricia" ]; then OUT_DIR="$(MAC_OUT)"; else OUT_DIR="$(OUT)"; fi; \
 	mkdir -p "$$OUT_DIR"; \
 	chmod 0775 "$$OUT_DIR"; \
+	if [ "$$(uname -s)" = Darwin ]; then bash ../../scripts/build_macos_native.sh patricia "$$OUT_DIR"; ls -l "$$OUT_DIR"; exit 0; fi; \
 	iid=$$(mktemp); \
 	docker build --target export -f Dockerfile.macos-silicon \
 		--build-arg PAT_REF=$(PAT_REF) \

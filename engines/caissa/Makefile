@@ -45,6 +45,7 @@ macos-silicon: prep
 	if [ "$(OUT)" = "../../out/v1.0.0/linux-x86_64/caissa" ]; then OUT_DIR="$(MAC_OUT)"; else OUT_DIR="$(OUT)"; fi; \
 	mkdir -p "$$OUT_DIR"; \
 	chmod 0775 "$$OUT_DIR"; \
+	if [ "$$(uname -s)" = Darwin ]; then bash ../../scripts/build_macos_native.sh caissa "$$OUT_DIR"; ls -l "$$OUT_DIR"; exit 0; fi; \
 	img=$$(docker build -q --target export -f Dockerfile.macos-silicon \
 		--build-arg CAISSA_REF=$(CAISSA_REF) \
 		.); \
