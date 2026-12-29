@@ -48,17 +48,19 @@ jobs:
           # on the Linux runner, so skip its macOS target.
           - engine: viridithas
             platform: macos-silicon
-        include:
+          # Patricia and Caissa need a native macOS build (see
+          # scripts/build_macos_native.sh) that has not yet been verified: no
+          # macOS runner was available. Re-enable by removing these two entries
+          # and adding `runner: macos-15` includes like Clover and Ethereal.
+          - engine: patricia
+            platform: macos-silicon
           - engine: caissa
             platform: macos-silicon
-            runner: macos-15
+        include:
           - engine: clover
             platform: macos-silicon
             runner: macos-15
           - engine: ethereal
-            platform: macos-silicon
-            runner: macos-15
-          - engine: patricia
             platform: macos-silicon
             runner: macos-15
           - engine: caissa

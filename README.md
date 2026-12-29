@@ -46,7 +46,7 @@ Built for the platforms marked below (`linux-x86_64`, `windows-x86_64`, `macos-s
 | Avalanche | `avalanche` | 2.1.0 | Balanced | MIT | ✓ | ✓ | ✓ |
 | Berserk | `berserk` | 13 | Balanced | GPL-3.0 | ✓ | ✓ | – |
 | BlackCore | `blackcore` | 6.0 | Balanced | GPL-3.0 | ✓ | ✓ | – |
-| Caissa | `caissa` | 1.25.4 | Aggressive | MIT | ✓ | ✓ | ✓ |
+| Caissa | `caissa` | 1.25.4 | Aggressive | MIT | ✓ | ✓ | – |
 | Carp | `carp` | 3.0.1 | Balanced | GPL-3.0 | ✓ | ✓ | – |
 | Cheers | `cheers` | 1.0.0 | Balanced | Open source; audit upstream license | ✓ | ✓ | – |
 | chess.cpp | `chess-cpp` | 4.10 | Balanced | GPL-3.0 | ✓ | ✓ | – |
@@ -83,7 +83,7 @@ Built for the platforms marked below (`linux-x86_64`, `windows-x86_64`, `macos-s
 | Minic | `minic` | 3.46 | Balanced | GPL-3.0 | ✓ | ✓ | – |
 | Nalwald | `nalwald` | 19 | Balanced | Open source; audit upstream license | ✓ | ✓ | – |
 | Obsidian | `obsidian` | 16.0 | Balanced | GPL-3.0 | ✓ | ✓ | – |
-| Patricia | `patricia` | 5.1 | Hyper Aggressive | MIT | ✓ | ✓ | ✓ |
+| Patricia | `patricia` | 5.1 | Hyper Aggressive | MIT | ✓ | ✓ | – |
 | Pawnocchio | `pawnocchio` | 2.0.1 | Balanced | GPL-3.0 | ✓ | ✓ | ✓ |
 | Peacekeeper | `peacekeeper` | 3.01 | Balanced | GPL-3.0 | – | ✓ | – |
 | Pedantic | `pedantic` | 0.6.2 | Balanced | MIT | – | ✓ | – |
