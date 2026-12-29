@@ -1,0 +1,74 @@
+id: maia3-79m-gpu
+name: Maia 3 79M GPU
+engine: maia3-uci
+author: CSSLab (Maia-3 models), ChessWave (maia3-uci engine)
+version: 1.1.0
+elo: 1500
+style: Human-like
+description: "Maia-3 79M human-like transformer model (78.9M parameters; the most accurate, best on a GPU) as a standalone UCI engine on ONNX Runtime with NVIDIA CUDA and automatic CPU fallback. Plays like a human of the chosen rating; set SelfElo/OppoElo to any Elo. GPU mode needs a system CUDA 12 + cuDNN 9 runtime. Licensed AGPL-3.0: source and model card at github.com/chesswaveio/maia3-uci."
+uci_options:
+  Model: 79m
+  Device: auto
+  Threads: 1
+  SelfElo: 1500
+  OppoElo: 1500
+  Temperature: '0'
+  MultiPV: 1
+  SyzygyPath: ''
+# Maia-3 (code and weights) is AGPL-3.0, and so is maia3-uci. Redistribution is
+# permitted under the AGPL: every archive ships LICENSE and NOTICE (which points
+# at the complete corresponding source) plus the model card of its network.
+license: AGPL-3.0
+license_notes: >-
+  GNU Affero General Public License v3.0 (copyleft). The Maia-3 weights embedded
+  in the binary and the engine itself are AGPL-3.0; redistribution must keep the
+  bundled LICENSE and NOTICE files and offer the corresponding source
+  (https://github.com/chesswaveio/maia3-uci, tag v1.1.0).
+homepage: https://github.com/chesswaveio/maia3-uci
+source_repo: https://github.com/chesswaveio/maia3-uci
+icon: ''
+banner: ''
+recommended_for:
+- Human-like Play
+- Training
+platforms:
+  linux-x86_64:
+    engine: maia3-uci
+    required_files:
+      - libonnxruntime_providers_cuda.so
+      - libonnxruntime_providers_shared.so
+  windows-x86_64:
+    engine: maia3-uci.exe
+    required_files:
+      - onnxruntime_providers_cuda.dll
+      - onnxruntime_providers_shared.dll
+release_assets:
+  linux-x86_64:
+    url: https://github.com/chesswaveio/maia3-uci/releases/download/v1.1.0/maia3-uci-1.1.0-79m-linux-x86_64-gpu.tar.gz
+    sha256: 07a99d60252ddc6c7654fee9856c0631ffe07063f3ddbe9a90b4f79839f5ad9c
+    path: maia3-uci-1.1.0-79m-linux-x86_64-gpu/maia3-uci
+    extra_paths:
+      - maia3-uci-1.1.0-79m-linux-x86_64-gpu/libonnxruntime_providers_cuda.so
+      - maia3-uci-1.1.0-79m-linux-x86_64-gpu/libonnxruntime_providers_shared.so
+      - maia3-uci-1.1.0-79m-linux-x86_64-gpu/run.sh
+      - maia3-uci-1.1.0-79m-linux-x86_64-gpu/INSTALL.md
+      - maia3-uci-1.1.0-79m-linux-x86_64-gpu/NOTICE
+      - maia3-uci-1.1.0-79m-linux-x86_64-gpu/MODEL_CARD-79m.md
+  windows-x86_64:
+    url: https://github.com/chesswaveio/maia3-uci/releases/download/v1.1.0/maia3-uci-1.1.0-79m-windows-x86_64-gpu.zip
+    sha256: 48646c3c6448936e18a99d9a81fcedf416e1b5ac6ffe0c4400b5acc813309a2b
+    path: maia3-uci-1.1.0-79m-windows-x86_64-gpu/maia3-uci.exe
+    extra_paths:
+      - maia3-uci-1.1.0-79m-windows-x86_64-gpu/DirectML.dll
+      - maia3-uci-1.1.0-79m-windows-x86_64-gpu/onnxruntime_providers_cuda.dll
+      - maia3-uci-1.1.0-79m-windows-x86_64-gpu/onnxruntime_providers_nv_tensorrt_rtx.dll
+      - maia3-uci-1.1.0-79m-windows-x86_64-gpu/onnxruntime_providers_shared.dll
+      - maia3-uci-1.1.0-79m-windows-x86_64-gpu/onnxruntime_providers_tensorrt.dll
+      - maia3-uci-1.1.0-79m-windows-x86_64-gpu/INSTALL.md
+      - maia3-uci-1.1.0-79m-windows-x86_64-gpu/NOTICE
+      - maia3-uci-1.1.0-79m-windows-x86_64-gpu/MODEL_CARD-79m.md
+compliance:
+  source_ref: v1.1.0
+  license_url: https://raw.githubusercontent.com/chesswaveio/maia3-uci/v1.1.0/LICENSE
+  upstream_model_repo: https://github.com/CSSLab/maia3
+  upstream_model_license: AGPL-3.0

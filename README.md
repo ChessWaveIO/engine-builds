@@ -74,8 +74,12 @@ Some engines are packaged from upstream release assets:
 - `maia-1900-gpu`
 - `maia2-cpu`
 - `maia2-gpu`
-- `maia3-cpu`
-- `maia3-gpu`
+- `maia3-23m-cpu`
+- `maia3-23m-gpu`
+- `maia3-5m-cpu`
+- `maia3-5m-gpu`
+- `maia3-79m-cpu`
+- `maia3-79m-gpu`
 - `marvin`
 - `minic`
 - `nalwald`
@@ -143,6 +147,6 @@ out/<version>/<platform>/<engine>/
 
 ## Licensing
 
-Most engines here are GPL-3.0 or permissively licensed. `maia3-cpu` and `maia3-gpu` are **AGPL-3.0** (both the Maia-3 weights and the maia3-uci engine): they may be redistributed, but the bundled `LICENSE` and `NOTICE` files must stay with the binaries and the corresponding source must remain available — it is published at <https://github.com/chesswaveio/maia3-uci>.
+Most engines here are GPL-3.0 or permissively licensed. The `maia3-*` engines are **AGPL-3.0** (both the Maia-3 weights and the maia3-uci engine): they may be redistributed, but the bundled `LICENSE` and `NOTICE` files must stay with the binaries and the corresponding source must remain available — it is published at <https://github.com/chesswaveio/maia3-uci>.
 
 Each engine remains licensed by its upstream project. Engine metadata includes homepage, source repository, license, and release provenance where available.

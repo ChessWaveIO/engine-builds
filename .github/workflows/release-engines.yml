@@ -283,6 +283,30 @@ jobs:
             platform: windows-x86_64
           - engine: zero-elo
             platform: macos-silicon
+          - engine: maia3-5m-cpu
+            platform: linux-x86_64
+          - engine: maia3-5m-cpu
+            platform: windows-x86_64
+          - engine: maia3-5m-gpu
+            platform: linux-x86_64
+          - engine: maia3-5m-gpu
+            platform: windows-x86_64
+          - engine: maia3-23m-cpu
+            platform: linux-x86_64
+          - engine: maia3-23m-cpu
+            platform: windows-x86_64
+          - engine: maia3-23m-gpu
+            platform: linux-x86_64
+          - engine: maia3-23m-gpu
+            platform: windows-x86_64
+          - engine: maia3-79m-cpu
+            platform: linux-x86_64
+          - engine: maia3-79m-cpu
+            platform: windows-x86_64
+          - engine: maia3-79m-gpu
+            platform: linux-x86_64
+          - engine: maia3-79m-gpu
+            platform: windows-x86_64
           - engine: shashchess
             platform: linux-x86_64
           - engine: shashchess
@@ -294,14 +318,6 @@ jobs:
           - engine: rodent
             platform: linux-x86_64
           - engine: rodent
-            platform: windows-x86_64
-          - engine: maia3-cpu
-            platform: linux-x86_64
-          - engine: maia3-cpu
-            platform: windows-x86_64
-          - engine: maia3-gpu
-            platform: linux-x86_64
-          - engine: maia3-gpu
             platform: windows-x86_64
 
     steps:

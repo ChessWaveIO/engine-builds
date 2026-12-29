@@ -1,0 +1,59 @@
+id: maia3-79m-cpu
+name: Maia 3 79M CPU
+engine: maia3-uci
+author: CSSLab (Maia-3 models), ChessWave (maia3-uci engine)
+version: 1.1.0
+elo: 1500
+style: Human-like
+description: "Maia-3 79M human-like transformer model (78.9M parameters; the most accurate, best on a GPU) as a standalone UCI engine on ONNX Runtime (CPU). Plays like a human of the chosen rating; set SelfElo/OppoElo to any Elo. Licensed AGPL-3.0: source and model card at github.com/chesswaveio/maia3-uci."
+uci_options:
+  Model: 79m
+  Device: cpu
+  Threads: 1
+  SelfElo: 1500
+  OppoElo: 1500
+  Temperature: '0'
+  MultiPV: 1
+  SyzygyPath: ''
+# Maia-3 (code and weights) is AGPL-3.0, and so is maia3-uci. Redistribution is
+# permitted under the AGPL: every archive ships LICENSE and NOTICE (which points
+# at the complete corresponding source) plus the model card of its network.
+license: AGPL-3.0
+license_notes: >-
+  GNU Affero General Public License v3.0 (copyleft). The Maia-3 weights embedded
+  in the binary and the engine itself are AGPL-3.0; redistribution must keep the
+  bundled LICENSE and NOTICE files and offer the corresponding source
+  (https://github.com/chesswaveio/maia3-uci, tag v1.1.0).
+homepage: https://github.com/chesswaveio/maia3-uci
+source_repo: https://github.com/chesswaveio/maia3-uci
+icon: ''
+banner: ''
+recommended_for:
+- Human-like Play
+- Training
+platforms:
+  linux-x86_64:
+    engine: maia3-uci
+  windows-x86_64:
+    engine: maia3-uci.exe
+release_assets:
+  linux-x86_64:
+    url: https://github.com/chesswaveio/maia3-uci/releases/download/v1.1.0/maia3-uci-1.1.0-79m-linux-x86_64-cpu.tar.gz
+    sha256: 320477612e348d46df4ad55fecdb4caf9506496405bdb4407ca53a7d3ef863ec
+    path: maia3-uci-1.1.0-79m-linux-x86_64-cpu/maia3-uci
+    extra_paths:
+      - maia3-uci-1.1.0-79m-linux-x86_64-cpu/NOTICE
+      - maia3-uci-1.1.0-79m-linux-x86_64-cpu/MODEL_CARD-79m.md
+  windows-x86_64:
+    url: https://github.com/chesswaveio/maia3-uci/releases/download/v1.1.0/maia3-uci-1.1.0-79m-windows-x86_64-cpu.zip
+    sha256: bd88e5653d15ca9660094cf7d45ef6858696903118058adb58abe9741056d3e6
+    path: maia3-uci-1.1.0-79m-windows-x86_64-cpu/maia3-uci.exe
+    extra_paths:
+      - maia3-uci-1.1.0-79m-windows-x86_64-cpu/DirectML.dll
+      - maia3-uci-1.1.0-79m-windows-x86_64-cpu/NOTICE
+      - maia3-uci-1.1.0-79m-windows-x86_64-cpu/MODEL_CARD-79m.md
+compliance:
+  source_ref: v1.1.0
+  license_url: https://raw.githubusercontent.com/chesswaveio/maia3-uci/v1.1.0/LICENSE
+  upstream_model_repo: https://github.com/CSSLab/maia3
+  upstream_model_license: AGPL-3.0
