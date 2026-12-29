@@ -34,6 +34,11 @@ case "$ENGINE" in
     clone "${ETH_REPO:-https://github.com/AndyGrant/Ethereal}" "${ETH_REF:-master}" > "$OUT/ETHEREAL_COMMIT.txt"
     cd "$SRC/src/src"
     strip_march makefile
+    # macOS gives threads other than the main one a 512 KB stack (Linux: 8 MB),
+    # which Ethereal's search overflows within a few plies. Create its search
+    # threads with a 16 MB stack.
+    perl -0pi -e 's/#include <pthread.h>/#include <pthread.h>\nstatic pthread_attr_t *eth_big_stack(void) { static pthread_attr_t a; static int ready = 0; if (!ready) { pthread_attr_init(&a); pthread_attr_setstacksize(&a, 16 * 1024 * 1024); ready = 1; } return &a; }/; s/pthread_create\(([^,]+), NULL,/pthread_create($1, eth_big_stack(),/g' search.c uci.c
+    grep -c 'eth_big_stack()' search.c uci.c
     make -B -j"$JOBS" basic CC=clang EXE=Ethereal
     cp ./Ethereal "$OUT/ethereal"
     ;;
