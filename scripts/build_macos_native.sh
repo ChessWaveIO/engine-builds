@@ -3,7 +3,7 @@
 #
 #   build_macos_native.sh <caissa|clover|ethereal|patricia> <out-dir>
 #
-# Runs on a macOS arm64 machine (the macos-14 CI runner) with the Xcode command
+# Runs on a macOS arm64 machine (the macos-15 CI runner) with the Xcode command
 # line tools. It replaces the Docker cross-builds in Dockerfile.macos-silicon,
 # whose base image (ghcr.io/shepherdjerred/macos-cross-compiler) is no longer
 # available. The recipes are the same ones, with the system clang.
