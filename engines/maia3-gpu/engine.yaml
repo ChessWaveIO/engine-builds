@@ -45,6 +45,7 @@ platforms:
 release_assets:
   linux-x86_64:
     url: https://github.com/chesswaveio/maia3-uci/releases/download/v1.0.0/maia3-uci-1.0.0-linux-x86_64-gpu.tar.gz
+    sha256: a570b44f6bff2a514bfc8b5cc7cef682c690513e3fddae56e3079b734acb67b5
     path: maia3-uci-1.0.0-linux-x86_64-gpu/maia3-uci
     extra_paths:
       - maia3-uci-1.0.0-linux-x86_64-gpu/libonnxruntime_providers_cuda.so
@@ -57,6 +58,7 @@ release_assets:
       - maia3-uci-1.0.0-linux-x86_64-gpu/MODEL_CARD-79m.md
   windows-x86_64:
     url: https://github.com/chesswaveio/maia3-uci/releases/download/v1.0.0/maia3-uci-1.0.0-windows-x86_64-gpu.zip
+    sha256: 845cb509f70b9b92185d4342877958d13aebd109302d977544f09b890a59c538
     path: maia3-uci-1.0.0-windows-x86_64-gpu/maia3-uci.exe
     extra_paths:
       - maia3-uci-1.0.0-windows-x86_64-gpu/DirectML.dll

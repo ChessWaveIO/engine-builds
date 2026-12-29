@@ -7,6 +7,10 @@ on:
         description: 'Release version (e.g. v1.2.3)'
         required: true
         default: v1.0.0
+      prerelease:
+        description: 'Publish as a pre-release (does not become "Latest")'
+        type: boolean
+        default: false
   push:
     tags:
       - 'v*'
@@ -425,6 +429,9 @@ jobs:
         with:
           tag_name: ${{ steps.version.outputs.value }}
           name: ${{ steps.version.outputs.value }}
+          # Tag the commit that was actually built (a manual run may be on a branch).
+          target_commitish: ${{ github.sha }}
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease }}
           files: |
             release-artifacts/**/*.tar.gz
             release-artifacts/SHA256SUMS

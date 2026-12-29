@@ -39,6 +39,7 @@ platforms:
 release_assets:
   linux-x86_64:
     url: https://github.com/chesswaveio/maia3-uci/releases/download/v1.0.0/maia3-uci-1.0.0-linux-x86_64-cpu.tar.gz
+    sha256: 05bb257fdb4a8abc9dced35f89205a0ca66c77e6bb1c5fa6ef3e58f444cf3ec6
     path: maia3-uci-1.0.0-linux-x86_64-cpu/maia3-uci
     extra_paths:
       - maia3-uci-1.0.0-linux-x86_64-cpu/NOTICE
@@ -47,6 +48,7 @@ release_assets:
       - maia3-uci-1.0.0-linux-x86_64-cpu/MODEL_CARD-79m.md
   windows-x86_64:
     url: https://github.com/chesswaveio/maia3-uci/releases/download/v1.0.0/maia3-uci-1.0.0-windows-x86_64-cpu.zip
+    sha256: 0b9522f98b011abdfa431051ee35903a23427e6b487ef99983f426ec8e05bcda
     path: maia3-uci-1.0.0-windows-x86_64-cpu/maia3-uci.exe
     extra_paths:
       - maia3-uci-1.0.0-windows-x86_64-cpu/DirectML.dll
