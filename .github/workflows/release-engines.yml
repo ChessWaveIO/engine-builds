@@ -324,9 +324,21 @@ jobs:
           - engine: rodent
             platform: windows-x86_64
 
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.only == '' || contains(format(',{0},', inputs.only), format(',{0},', matrix.engine)) }}
     steps:
+      # Manual runs can build a subset: only=<comma-separated engine ids>.
+      - name: Select engine
+        shell: bash
+        run: |
+          only="${{ github.event_name == 'workflow_dispatch' && inputs.only || '' }}"
+          if [[ -z "$only" || ",$only," == *",${{ matrix.engine }},"* ]]; then
+            echo "SELECTED=true" >> "$GITHUB_ENV"
+          else
+            echo "SELECTED=false" >> "$GITHUB_ENV"
+            echo "Skipping ${{ matrix.engine }} (not in: $only)"
+          fi
+
       - name: Checkout
+        if: env.SELECTED == 'true'
         uses: actions/checkout@v4
         with:
           # Network weights under weights/ are stored in Git LFS. Without this
@@ -334,6 +346,7 @@ jobs:
           lfs: true
 
       - name: Resolve version
+        if: env.SELECTED == 'true'
         id: version
         shell: bash
         run: |
@@ -344,6 +357,7 @@ jobs:
           fi
 
       - name: Free runner disk space
+        if: env.SELECTED == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -352,6 +366,7 @@ jobs:
           df -h
 
       - name: Build or download engine
+        if: env.SELECTED == 'true'
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -363,7 +378,7 @@ jobs:
       # does not start at all) is unusable there. Run the real binary on the
       # Linux runner. GPU builds are skipped: the runner has no GPU.
       - name: Check the engine starts and honours `stop`
-        if: matrix.platform == 'linux-x86_64' && !endsWith(matrix.engine, '-gpu')
+        if: env.SELECTED == 'true' && (matrix.platform == 'linux-x86_64' && !endsWith(matrix.engine, '-gpu'))
         shell: bash
         run: |
           set -euo pipefail
@@ -372,6 +387,7 @@ jobs:
           python3 scripts/uci_stop_check.py "$DEST" "$binary"
 
       - name: Verify packaged engine contents
+        if: env.SELECTED == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -384,6 +400,7 @@ jobs:
           fi
 
       - name: Generate engine config.json
+        if: env.SELECTED == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -393,6 +410,7 @@ jobs:
           cat "$DEST/config.json"
 
       - name: Package engine artifact
+        if: env.SELECTED == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -407,6 +425,7 @@ jobs:
           )
 
       - name: Upload build artifact
+        if: env.SELECTED == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.engine }}-${{ matrix.platform }}
