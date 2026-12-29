@@ -1,6 +1,6 @@
 id: rubichess
 name: RubiChess
-engine: RubiChess-20240817_x86-64
+engine: RubiChess-20240817_x86-64-avx2
 author: Andreas Matthies
 version: '20240817'
 elo: 3500
@@ -21,18 +21,26 @@ recommended_for:
 - Engine Tournaments
 platforms:
   linux-x86_64:
-    engine: RubiChess-20240817_x86-64
+    engine: RubiChess-20240817_x86-64-avx2
+    required_files:
+      - nn-bc638d5ec9-20240730.nnue
   windows-x86_64:
-    engine: RubiChess-20240817_x86-64.exe
+    engine: RubiChess-20240817_x86-64-avx2.exe
+    required_files:
+      - nn-bc638d5ec9-20240730.nnue
 release_assets:
   linux-x86_64:
     url: https://github.com/Matthies/RubiChess/releases/download/20240817/RubiChess-20240817.zip
     sha256: 03f613173cdd34998d8a01e972d8348791d11369c1506e96cc33467a1666bf86
-    path: RubiChess-20240817/linux/RubiChess-20240817_x86-64
+    path: RubiChess-20240817/linux/RubiChess-20240817_x86-64-avx2
+    extra_paths:
+      - RubiChess-20240817/nn-bc638d5ec9-20240730.nnue
   windows-x86_64:
     url: https://github.com/Matthies/RubiChess/releases/download/20240817/RubiChess-20240817.zip
     sha256: 03f613173cdd34998d8a01e972d8348791d11369c1506e96cc33467a1666bf86
-    path: RubiChess-20240817/windows/RubiChess-20240817_x86-64.exe
+    path: RubiChess-20240817/windows/RubiChess-20240817_x86-64-avx2.exe
+    extra_paths:
+      - RubiChess-20240817/nn-bc638d5ec9-20240730.nnue
 compliance:
   source_ref: '20240817'
-  license_url: https://raw.githubusercontent.com/Matthies/RubiChess/master/License.txt
+  license_url: https://raw.githubusercontent.com/Matthies/RubiChess/master/copying

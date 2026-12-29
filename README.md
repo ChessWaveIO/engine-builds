@@ -17,7 +17,7 @@ Asset names do not include the release version because the GitHub release tag al
 Examples:
 
 ```text
-stockfish-18-linux-x86_64.tar.gz
+stockfish-19-linux-x86_64.tar.gz
 caissa-macos-silicon.tar.gz
 patricia-windows-x86_64.tar.gz
 ```
@@ -41,27 +41,30 @@ Some engines are built from source in this repository with Docker-backed Makefil
 - `ethereal`
 - `patricia`
 - `viridithas`
+- `crystal` (Linux; Windows is imported from the upstream release)
+- `rodent` (Linux and Windows, with its `personalities/` and `books/` folders)
 
 Some engines are packaged from upstream release assets:
 
 - `akimbo`
 - `arasan`
-- `berserk`
 - `avalanche`
+- `berserk`
 - `blackcore`
 - `carp`
 - `cheers`
 - `chess-cpp`
 - `clarity`
-- `cuckoochess`
 - `drofa`
 - `equisetum`
 - `frozenight`
+- `halogen`
+- `hobbes`
 - `igel`
 - `koivisto`
+- `laser`
 - `lc0-cpu`
 - `lc0-gpu`
-- `laser`
 - `leorik`
 - `maia-1100-cpu`
 - `maia-1100-gpu`
@@ -69,32 +72,43 @@ Some engines are packaged from upstream release assets:
 - `maia-1500-gpu`
 - `maia-1900-cpu`
 - `maia-1900-gpu`
+- `maia2-cpu`
+- `maia2-gpu`
+- `maia3-cpu`
+- `maia3-gpu`
 - `marvin`
 - `minic`
-- `monty`
-- `motor`
 - `nalwald`
 - `obsidian`
+- `pawnocchio`
 - `peacekeeper`
 - `pedantic`
+- `plentychess`
 - `polaris`
 - `princhess`
+- `reckless`
 - `renegade`
 - `rice`
 - `rubichess`
 - `seer`
 - `serendipity`
-- `smallbrain`
+- `shashchess`
 - `sirius`
-- `starzix`
-- `stormphrax`
+- `smallbrain`
 - `stockfish-16`
 - `stockfish-17`
 - `stockfish-18`
+- `stockfish-19`
+- `stormphrax`
+- `tcheran`
 - `texel`
+- `triumviratus`
+- `velvet`
 - `wahoo`
 - `weiss`
-- `willow`
+- `zero-elo`
+
+Every Linux build is started on the CI runner and must answer the UCI `stop` command promptly (`scripts/uci_stop_check.py`), because the app's analysis features depend on it. Engines that ignore `stop` are not shipped.
 
 Release-imported Linux engines use Dockerfiles where available so the CI path is consistent with source-built Linux engines.
 
@@ -128,5 +142,7 @@ out/<version>/<platform>/<engine>/
 - `scripts/import_release_asset.sh` - import an upstream binary release asset
 
 ## Licensing
+
+Most engines here are GPL-3.0 or permissively licensed. `maia3-cpu` and `maia3-gpu` are **AGPL-3.0** (both the Maia-3 weights and the maia3-uci engine): they may be redistributed, but the bundled `LICENSE` and `NOTICE` files must stay with the binaries and the corresponding source must remain available — it is published at <https://github.com/chesswaveio/maia3-uci>.
 
 Each engine remains licensed by its upstream project. Engine metadata includes homepage, source repository, license, and release provenance where available.

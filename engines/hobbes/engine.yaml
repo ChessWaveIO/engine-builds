@@ -1,0 +1,39 @@
+id: hobbes
+name: Hobbes
+engine: hobbes-linux-avx2
+author: Dan Kelsey
+version: '4.0'
+elo: 3635
+style: Balanced
+description: "Top-20 NNUE chess engine written in Rust."
+uci_options:
+  Threads: 4
+  MultiPV: 1
+license: MIT
+homepage: https://github.com/kelseyde/hobbes-chess-engine
+source_repo: https://github.com/kelseyde/hobbes-chess-engine
+icon: ''
+banner: ''
+recommended_for:
+- Advanced
+- Engine Tournaments
+platforms:
+  linux-x86_64:
+    engine: hobbes-linux-avx2
+  windows-x86_64:
+    engine: hobbes-windows-avx2.exe
+  macos-silicon:
+    engine: hobbes-macos
+release_assets:
+  linux-x86_64:
+    url: https://github.com/kelseyde/hobbes-chess-engine/releases/download/4.0/hobbes-linux-avx2
+    sha256: d558de76f1487863d21528d84a1fed8fe4462b44da726bda90415cd46ee8cdde
+  windows-x86_64:
+    url: https://github.com/kelseyde/hobbes-chess-engine/releases/download/4.0/hobbes-windows-avx2.exe
+    sha256: 13941be9296a9040a83182c8f31edb6490105554e0086bba822ce7966255934c
+  macos-silicon:
+    url: https://github.com/kelseyde/hobbes-chess-engine/releases/download/4.0/hobbes-macos
+    sha256: cc618f86b8dbe49b65a84232315cea6b9bf13d153f1454c6a1518b68895f6202
+compliance:
+  source_ref: 4.0
+  license_url: https://raw.githubusercontent.com/kelseyde/hobbes-chess-engine/4.0/LICENSE

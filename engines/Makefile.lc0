@@ -22,6 +22,7 @@ prep:
 
 copy-weight:
 	@if [[ -n "$(LC0_WEIGHT)" ]]; then \
+		bash ../../scripts/check_lfs.sh "../../$(LC0_WEIGHT)"; \
 		cp "../../$(LC0_WEIGHT)" "$(OUT)/$(LC0_WEIGHT_OUT)"; \
 	fi
 

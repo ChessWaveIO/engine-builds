@@ -26,9 +26,9 @@ platforms:
     engine: minic_3.46_mingw_x64_nehalem.exe
 release_assets:
   linux-x86_64:
-    url: https://raw.githubusercontent.com/tryingsomestuff/Minic-Dist/master/Minic3/3.46/minic_3.46_linux_x64_nehalem
+    url: https://media.githubusercontent.com/media/tryingsomestuff/Minic-Dist/master/Minic3/3.46/minic_3.46_linux_x64_nehalem
   windows-x86_64:
-    url: https://raw.githubusercontent.com/tryingsomestuff/Minic-Dist/master/Minic3/3.46/minic_3.46_mingw_x64_nehalem.exe
+    url: https://media.githubusercontent.com/media/tryingsomestuff/Minic-Dist/master/Minic3/3.46/minic_3.46_mingw_x64_nehalem.exe
 compliance:
   source_ref: '3.46'
   license_url: https://raw.githubusercontent.com/tryingsomestuff/Minic/master/LICENSE

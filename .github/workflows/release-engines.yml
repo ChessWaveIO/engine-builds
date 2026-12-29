@@ -28,6 +28,7 @@ jobs:
           - stockfish-16
           - stockfish-17
           - stockfish-18
+          - stockfish-19
           - viridithas
         platform:
           - linux-x86_64
@@ -48,16 +49,12 @@ jobs:
             platform: windows-x86_64
           - engine: stockfish-18
             platform: windows-x86_64
+          - engine: stockfish-19
+            platform: windows-x86_64
           - engine: berserk
             platform: windows-x86_64
           - engine: berserk
             platform: linux-x86_64
-          - engine: starzix
-            platform: linux-x86_64
-          - engine: starzix
-            platform: windows-x86_64
-          - engine: motor
-            platform: windows-x86_64
           - engine: stormphrax
             platform: linux-x86_64
           - engine: stormphrax
@@ -150,15 +147,9 @@ jobs:
             platform: linux-x86_64
           - engine: frozenight
             platform: windows-x86_64
-          - engine: monty
-            platform: windows-x86_64
           - engine: arasan
             platform: linux-x86_64
           - engine: arasan
-            platform: windows-x86_64
-          - engine: willow
-            platform: linux-x86_64
-          - engine: willow
             platform: windows-x86_64
           - engine: chess-cpp
             platform: linux-x86_64
@@ -178,12 +169,6 @@ jobs:
             platform: windows-x86_64
           - engine: laser
             platform: windows-x86_64
-          - engine: cuckoochess
-            platform: linux-x86_64
-          - engine: cuckoochess
-            platform: macos-silicon
-          - engine: cuckoochess
-            platform: windows-x86_64
           - engine: lc0-cpu
             platform: linux-x86_64
           - engine: lc0-cpu
@@ -231,11 +216,97 @@ jobs:
           - engine: maia-1900-gpu
             platform: macos-silicon
           - engine: maia-1900-gpu
+            platform: windows-x86_64
+          - engine: maia2-cpu
+            platform: linux-x86_64
+          - engine: maia2-cpu
+            platform: windows-x86_64
+          - engine: maia2-gpu
+            platform: linux-x86_64
+          - engine: maia2-gpu
+            platform: windows-x86_64
+          - engine: reckless
+            platform: linux-x86_64
+          - engine: reckless
+            platform: windows-x86_64
+          - engine: reckless
+            platform: macos-silicon
+          - engine: plentychess
+            platform: linux-x86_64
+          - engine: plentychess
+            platform: windows-x86_64
+          - engine: plentychess
+            platform: macos-silicon
+          - engine: pawnocchio
+            platform: linux-x86_64
+          - engine: pawnocchio
+            platform: windows-x86_64
+          - engine: pawnocchio
+            platform: macos-silicon
+          - engine: hobbes
+            platform: linux-x86_64
+          - engine: hobbes
+            platform: windows-x86_64
+          - engine: hobbes
+            platform: macos-silicon
+          - engine: halogen
+            platform: linux-x86_64
+          - engine: halogen
+            platform: windows-x86_64
+          - engine: halogen
+            platform: macos-silicon
+          - engine: triumviratus
+            platform: linux-x86_64
+          - engine: triumviratus
+            platform: windows-x86_64
+          - engine: triumviratus
+            platform: macos-silicon
+          - engine: tcheran
+            platform: linux-x86_64
+          - engine: tcheran
+            platform: windows-x86_64
+          - engine: tcheran
+            platform: macos-silicon
+          - engine: velvet
+            platform: linux-x86_64
+          - engine: velvet
+            platform: windows-x86_64
+          - engine: velvet
+            platform: macos-silicon
+          - engine: zero-elo
+            platform: linux-x86_64
+          - engine: zero-elo
+            platform: windows-x86_64
+          - engine: zero-elo
+            platform: macos-silicon
+          - engine: shashchess
+            platform: linux-x86_64
+          - engine: shashchess
+            platform: windows-x86_64
+          - engine: crystal
+            platform: linux-x86_64
+          - engine: crystal
+            platform: windows-x86_64
+          - engine: rodent
+            platform: linux-x86_64
+          - engine: rodent
+            platform: windows-x86_64
+          - engine: maia3-cpu
+            platform: linux-x86_64
+          - engine: maia3-cpu
+            platform: windows-x86_64
+          - engine: maia3-gpu
+            platform: linux-x86_64
+          - engine: maia3-gpu
             platform: windows-x86_64
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Network weights under weights/ are stored in Git LFS. Without this
+          # the lc0/maia archives ship 130-byte pointer stubs instead of nets.
+          lfs: true
 
       - name: Resolve version
         id: version
@@ -262,6 +333,18 @@ jobs:
         run: |
           set -euo pipefail
           bash scripts/build_one.sh "${{ matrix.engine }}" "${{ matrix.platform }}" "${{ steps.version.outputs.value }}"
+
+      # The app ends every analysis with `stop`; an engine that ignores it (or
+      # does not start at all) is unusable there. Run the real binary on the
+      # Linux runner. GPU builds are skipped: the runner has no GPU.
+      - name: Check the engine starts and honours `stop`
+        if: matrix.platform == 'linux-x86_64' && !endsWith(matrix.engine, '-gpu')
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEST="out/${{ steps.version.outputs.value }}/${{ matrix.platform }}/${{ matrix.engine }}"
+          binary="$(ruby -ryaml -e 'd = YAML.load_file(ARGV[0]); print(d.dig("platforms", ARGV[1], "engine") || d["engine"])' "$DEST/engine.yaml" "${{ matrix.platform }}")"
+          python3 scripts/uci_stop_check.py "$DEST" "$binary"
 
       - name: Verify packaged engine contents
         shell: bash

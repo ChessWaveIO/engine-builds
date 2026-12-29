@@ -1,0 +1,33 @@
+id: rodent
+name: Rodent IV
+engine: rodentIV
+author: Pawel Koziol
+version: '0.33'
+elo: 2900
+style: Personalities
+description: "The classic personality engine: 39 playing styles modelled on famous players and archetypes (Tal, Petrosian, Morphy, Karpov, Kasparov, Fischer, pawn-sacker, strangler and more) with matching opening books, plus adjustable strength."
+uci_options:
+  Threads: 1
+license: GPL-3.0
+homepage: https://github.com/nescitus/rodent-iv
+source_repo: https://github.com/nescitus/rodent-iv
+icon: ''
+banner: ''
+recommended_for:
+- Personality
+- Fun
+- Training
+platforms:
+  linux-x86_64:
+    engine: rodentIV
+    required_files:
+      - personalities
+      - books
+  windows-x86_64:
+    engine: rodentIV.exe
+    required_files:
+      - personalities
+      - books
+compliance:
+  source_ref: 5760f4752a84172ffc20fa28f542bdf86f77dcec
+  license_url: https://raw.githubusercontent.com/nescitus/rodent-iv/5760f4752a84172ffc20fa28f542bdf86f77dcec/LICENSE

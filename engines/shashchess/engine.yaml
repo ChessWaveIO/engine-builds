@@ -1,0 +1,47 @@
+id: shashchess
+name: ShashChess
+engine: ShashChess43-universal
+author: Andrea Manzo
+version: '43'
+elo: 3640
+style: Analysis and puzzles
+description: "Stockfish derivative built around Alexander Shashin's theory: classifies positions as Tal, Capablanca or Petrosian and adapts its search, with an MCTS mode and mate-proving search. Strong at tactical puzzles and test suites as well as normal play."
+uci_options:
+  Threads: 4
+  Ponder: false
+  SyzygyPath: ''
+  MultiPV: 1
+license: GPL-3.0
+homepage: https://github.com/amchess/ShashChess
+source_repo: https://github.com/amchess/ShashChess
+icon: ''
+banner: ''
+recommended_for:
+- Puzzles
+- Analysis
+- Advanced
+platforms:
+  linux-x86_64:
+    engine: ShashChess43-universal
+    required_files:
+      - nn-1a298aa575a0.nnue
+  windows-x86_64:
+    engine: ShashChess43-universal.exe
+    required_files:
+      - nn-1a298aa575a0.nnue
+release_assets:
+  linux-x86_64:
+    url: https://github.com/amchess/ShashChess/releases/download/43/ShashChess43-universal
+    sha256: a3d023997af0d6c711a3be7bc1393d10ffb251b8985d1b002ae132d42d3bc5e9
+    extra_urls:
+    - url: https://github.com/amchess/ShashChess/releases/download/43/nn-1a298aa575a0.nnue
+      name: nn-1a298aa575a0.nnue
+  windows-x86_64:
+    url: https://github.com/amchess/ShashChess/releases/download/43/ShashChess43-universal.exe
+    sha256: 9a6c6c46a155ea8ef1b1229b42848916ec46203f31b93f2daf636027012feec0
+    extra_urls:
+    - url: https://github.com/amchess/ShashChess/releases/download/43/nn-1a298aa575a0.nnue
+      name: nn-1a298aa575a0.nnue
+compliance:
+  source_ref: 43
+  license_url: https://raw.githubusercontent.com/amchess/ShashChess/43/Copying.txt

@@ -1,0 +1,43 @@
+id: maia2-cpu
+name: Maia 2 CPU
+engine: maia2-uci
+author: CSSLab (Maia-2 model), ChessWave (maia2-uci engine)
+version: 1.0.3
+elo: 1500
+style: Human-like
+description: Maia-2 human-like neural network as a standalone UCI engine (ONNX Runtime, CPU). Plays like a human of the chosen rating; set SelfElo/OppElo between 1100 and 2000.
+uci_options:
+  Model: rapid
+  Device: cpu
+  Threads: 1
+  SelfElo: 1500
+  OppElo: 1500
+  MultiPV: 1
+  SyzygyPath: ''
+license: MIT
+homepage: https://github.com/chesswaveio/maia2-uci
+source_repo: https://github.com/chesswaveio/maia2-uci
+icon: ''
+banner: https://raw.githubusercontent.com/chesswaveio/maia2-uci/v1.0.3/engine.jpg
+recommended_for:
+- Human-like Play
+- Training
+platforms:
+  linux-x86_64:
+    engine: maia2-uci
+  windows-x86_64:
+    engine: maia2-uci.exe
+release_assets:
+  linux-x86_64:
+    url: https://github.com/chesswaveio/maia2-uci/releases/download/v1.0.3/maia2-uci-1.0.3-linux-x86_64-cpu.tar.gz
+    sha256: 78db300c265f277f5c59d61bcc63989bf8e19234f66d1467d775f8219c71535d
+    path: maia2-uci-1.0.3-linux-x86_64-cpu/maia2-uci
+  windows-x86_64:
+    url: https://github.com/chesswaveio/maia2-uci/releases/download/v1.0.3/maia2-uci-1.0.3-windows-x86_64-cpu.zip
+    sha256: bb6df2c50784102f563e9c408b4deaca5b0cd75c462b35ebe58b9235d608e414
+    path: maia2-uci-1.0.3-windows-x86_64-cpu/maia2-uci.exe
+    extra_paths:
+      - maia2-uci-1.0.3-windows-x86_64-cpu/DirectML.dll
+compliance:
+  source_ref: v1.0.3
+  license_url: https://raw.githubusercontent.com/chesswaveio/maia2-uci/v1.0.3/LICENSE

@@ -14,6 +14,10 @@ linux: prep
 		img="$$(docker build -q --target export -f Dockerfile .)"; \
 		cid="$$(docker create "$$img" /bin/true)"; \
 		docker cp "$$cid:/$$binary" "$(OUT)/$$binary"; \
+		while IFS= read -r req; do \
+			[[ -n "$$req" ]] || continue; \
+			docker cp "$$cid:/$$req" "$(OUT)/$$req"; \
+		done < <(ruby -ryaml -e 'data = YAML.load_file(ARGV[0]); puts(data.dig("platforms", "linux-x86_64", "required_files") || [])' engine.yaml); \
 		docker cp "$$cid:/LICENSE" "$(OUT)/LICENSE" 2>/dev/null || true; \
 		docker cp "$$cid:/UPSTREAM.txt" "$(OUT)/UPSTREAM.txt" 2>/dev/null || true; \
 		docker rm "$$cid" >/dev/null; \
@@ -28,8 +32,27 @@ linux-nocache: linux
 macos-silicon: prep
 	@bash ../../scripts/import_release_asset.sh "$(ENGINE)" macos-silicon "$(OUT)"
 
+# Engines with no upstream Windows binary can provide Dockerfile.windows (a
+# MinGW cross-build exporting the .exe, its required_files, LICENSE and
+# UPSTREAM.txt at the image root).
 windows: prep
-	@bash ../../scripts/import_release_asset.sh "$(ENGINE)" windows-x86_64 "$(OUT)"
+	@set -euo pipefail; \
+	if [[ -f Dockerfile.windows ]]; then \
+		binary="$$(ruby -ryaml -e 'data = YAML.load_file(ARGV[0]); print data.dig("platforms", "windows-x86_64", "engine")' engine.yaml)"; \
+		img="$$(docker build -q --target export -f Dockerfile.windows .)"; \
+		cid="$$(docker create "$$img" /bin/true)"; \
+		docker cp "$$cid:/$$binary" "$(OUT)/$$binary"; \
+		while IFS= read -r req; do \
+			[[ -n "$$req" ]] || continue; \
+			docker cp "$$cid:/$$req" "$(OUT)/$$req"; \
+		done < <(ruby -ryaml -e 'data = YAML.load_file(ARGV[0]); puts(data.dig("platforms", "windows-x86_64", "required_files") || [])' engine.yaml); \
+		docker cp "$$cid:/LICENSE" "$(OUT)/LICENSE" 2>/dev/null || true; \
+		docker cp "$$cid:/UPSTREAM.txt" "$(OUT)/UPSTREAM.txt" 2>/dev/null || true; \
+		docker rm "$$cid" >/dev/null; \
+		ls -l "$(OUT)"; \
+	else \
+		bash ../../scripts/import_release_asset.sh "$(ENGINE)" windows-x86_64 "$(OUT)"; \
+	fi
 
 clean:
 	@rm -rf "$(OUT)"

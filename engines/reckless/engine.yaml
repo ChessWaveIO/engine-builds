@@ -1,0 +1,39 @@
+id: reckless
+name: Reckless
+engine: reckless-linux-avx2
+author: codedeliveryservice
+version: '0.9.0'
+elo: 3640
+style: Balanced
+description: "Top-tier NNUE engine written in Rust. AGPL-3.0 licensed."
+uci_options:
+  Threads: 4
+  MultiPV: 1
+license: AGPL-3.0
+homepage: https://github.com/codedeliveryservice/Reckless
+source_repo: https://github.com/codedeliveryservice/Reckless
+icon: ''
+banner: ''
+recommended_for:
+- Advanced
+- Engine Tournaments
+platforms:
+  linux-x86_64:
+    engine: reckless-linux-avx2
+  windows-x86_64:
+    engine: reckless-windows-avx2.exe
+  macos-silicon:
+    engine: reckless-macos
+release_assets:
+  linux-x86_64:
+    url: https://github.com/codedeliveryservice/Reckless/releases/download/v0.9.0/reckless-linux-avx2
+    sha256: 09ba1634faaffec55d237a7efecfb27d5152f6f1400f24dd63af9bde00a054f6
+  windows-x86_64:
+    url: https://github.com/codedeliveryservice/Reckless/releases/download/v0.9.0/reckless-windows-avx2.exe
+    sha256: b74ead5648cfa7a7a9f51d04566cf00f56dcf90dacd1252990906223bf1891b8
+  macos-silicon:
+    url: https://github.com/codedeliveryservice/Reckless/releases/download/v0.9.0/reckless-macos
+    sha256: b50eeea3519e7da0e583a255d9d9f86096c513384818e7f01b983c14026a6a0b
+compliance:
+  source_ref: v0.9.0
+  license_url: https://raw.githubusercontent.com/codedeliveryservice/Reckless/v0.9.0/LICENSE

@@ -1,0 +1,44 @@
+id: velvet
+name: Velvet
+engine: velvet-v8.1.1-x86_64-avx2
+author: Martin Honert
+version: '8.1.1'
+elo: 3575
+style: Adjustable
+description: "Strong Rust engine with personality: a Normal or Risky playing style, adjustable strength (UCI_LimitStrength with UCI_Elo 1225-3000) and optional human-like thinking time."
+uci_options:
+  Threads: 4
+  MultiPV: 1
+  Style: 'Normal'
+  UCI_LimitStrength: false
+  UCI_Elo: 3000
+  SimulateThinkingTime: false
+license: GPL-3.0
+homepage: https://github.com/mhonert/velvet-chess
+source_repo: https://github.com/mhonert/velvet-chess
+icon: ''
+banner: ''
+recommended_for:
+- Personality
+- Training
+- Advanced
+platforms:
+  linux-x86_64:
+    engine: velvet-v8.1.1-x86_64-avx2
+  windows-x86_64:
+    engine: velvet-v8.1.1-x86_64-avx2.exe
+  macos-silicon:
+    engine: velvet-v8.1.1-macOS-apple-silicon
+release_assets:
+  linux-x86_64:
+    url: https://github.com/mhonert/velvet-chess/releases/download/v8.1.1/velvet-v8.1.1-x86_64-avx2
+    sha256: 33ead45675bb7fbe856c70c05a3a492e74ac01c54d359ae0d2e47b173452e3b4
+  windows-x86_64:
+    url: https://github.com/mhonert/velvet-chess/releases/download/v8.1.1/velvet-v8.1.1-x86_64-avx2.exe
+    sha256: b86fc64f30d76bad514934a71d473e15798e4f61dc85f183d81ff2a27c659a6b
+  macos-silicon:
+    url: https://github.com/mhonert/velvet-chess/releases/download/v8.1.1/velvet-v8.1.1-macOS-apple-silicon
+    sha256: 75af42bdfdef60f86385a5462ca4a0f4e66fdb5b4be3b1b208d22a30982f3d35
+compliance:
+  source_ref: v8.1.1
+  license_url: https://raw.githubusercontent.com/mhonert/velvet-chess/v8.1.1/LICENSE

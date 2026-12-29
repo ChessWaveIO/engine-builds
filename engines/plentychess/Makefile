@@ -1,2 +1,2 @@
-ENGINE := motor
+ENGINE := plentychess
 include ../Makefile.release-import

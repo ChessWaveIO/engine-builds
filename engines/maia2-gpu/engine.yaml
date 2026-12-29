@@ -1,0 +1,59 @@
+id: maia2-gpu
+name: Maia 2 GPU
+engine: maia2-uci
+author: CSSLab (Maia-2 model), ChessWave (maia2-uci engine)
+version: 1.0.3
+elo: 1500
+style: Human-like
+description: Maia-2 human-like neural network as a standalone UCI engine (ONNX Runtime, NVIDIA CUDA with automatic CPU fallback). Plays like a human of the chosen rating; set SelfElo/OppElo between 1100 and 2000. GPU mode needs a system CUDA 12 + cuDNN 9 runtime.
+uci_options:
+  Model: rapid
+  Device: auto
+  Threads: 1
+  SelfElo: 1500
+  OppElo: 1500
+  MultiPV: 1
+  SyzygyPath: ''
+license: MIT
+homepage: https://github.com/chesswaveio/maia2-uci
+source_repo: https://github.com/chesswaveio/maia2-uci
+icon: ''
+banner: https://raw.githubusercontent.com/chesswaveio/maia2-uci/v1.0.3/engine.jpg
+recommended_for:
+- Human-like Play
+- Training
+platforms:
+  linux-x86_64:
+    engine: maia2-uci
+    required_files:
+      - libonnxruntime_providers_cuda.so
+      - libonnxruntime_providers_shared.so
+  windows-x86_64:
+    engine: maia2-uci.exe
+    required_files:
+      - onnxruntime_providers_cuda.dll
+      - onnxruntime_providers_shared.dll
+release_assets:
+  linux-x86_64:
+    url: https://github.com/chesswaveio/maia2-uci/releases/download/v1.0.3/maia2-uci-1.0.3-linux-x86_64-gpu.tar.gz
+    sha256: da6110fab495d6ee9cdddb3fa1b3ca766733d1ae4e7d75e60243f48a00ca3fb9
+    path: maia2-uci-1.0.3-linux-x86_64-gpu/maia2-uci
+    extra_paths:
+      - maia2-uci-1.0.3-linux-x86_64-gpu/libonnxruntime_providers_cuda.so
+      - maia2-uci-1.0.3-linux-x86_64-gpu/libonnxruntime_providers_shared.so
+      - maia2-uci-1.0.3-linux-x86_64-gpu/run.sh
+      - maia2-uci-1.0.3-linux-x86_64-gpu/INSTALL.md
+  windows-x86_64:
+    url: https://github.com/chesswaveio/maia2-uci/releases/download/v1.0.3/maia2-uci-1.0.3-windows-x86_64-gpu.zip
+    sha256: ddf877bbeffbb303f248496a1fefc8e7d3daa031f15a254568ea13d59346e265
+    path: maia2-uci-1.0.3-windows-x86_64-gpu/maia2-uci.exe
+    extra_paths:
+      - maia2-uci-1.0.3-windows-x86_64-gpu/DirectML.dll
+      - maia2-uci-1.0.3-windows-x86_64-gpu/onnxruntime_providers_cuda.dll
+      - maia2-uci-1.0.3-windows-x86_64-gpu/onnxruntime_providers_nv_tensorrt_rtx.dll
+      - maia2-uci-1.0.3-windows-x86_64-gpu/onnxruntime_providers_shared.dll
+      - maia2-uci-1.0.3-windows-x86_64-gpu/onnxruntime_providers_tensorrt.dll
+      - maia2-uci-1.0.3-windows-x86_64-gpu/INSTALL.md
+compliance:
+  source_ref: v1.0.3
+  license_url: https://raw.githubusercontent.com/chesswaveio/maia2-uci/v1.0.3/LICENSE

@@ -1,11 +1,11 @@
 id: stockfish
 name: Stockfish
-# Published release assets are versioned (stockfish-18-<platform>.tar.gz), so the
+# Published release assets are versioned (stockfish-19-<platform>.tar.gz), so the
 # relay's asset basename must include the version even though the engine id is "stockfish".
-release_name: stockfish-18
-engine: stockfish-18-linux-x86_64
+release_name: stockfish-19
+engine: stockfish-19-linux-x86_64
 author: T. Romstad, M. Costalba, J. Kiiski, G. Linscott
-version: "18"
+version: "19"
 elo: 3550
 style: Aggressive
 description: World-leading open-source UCI chess engine using NNUE evaluation.
@@ -22,17 +22,20 @@ recommended_for:
   - Engine Tournaments
 platforms:
   linux-x86_64:
-    engine: stockfish-18-linux-x86_64
+    engine: stockfish-19-linux-x86_64
     alternatives:
       - stockfish-16-linux-x86_64
       - stockfish-17-linux-x86_64
+      - stockfish-18-linux-x86_64
   macos-silicon:
-    engine: stockfish-18-macos-arm64
+    engine: stockfish-19-macos-arm64
     alternatives:
       - stockfish-16-macos-arm64
       - stockfish-17-macos-arm64
+      - stockfish-18-macos-arm64
   windows-x86_64:
-    engine: stockfish-18-windows-x86_64.exe
+    engine: stockfish-19-windows-x86_64.exe
     alternatives:
       - stockfish-16-windows-x86_64.exe
       - stockfish-17-windows-x86_64.exe
+      - stockfish-18-windows-x86_64.exe

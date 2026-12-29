@@ -1,0 +1,39 @@
+id: triumviratus
+name: Triumviratus
+engine: Triumviratus_9.0_linux_avx2-nopext
+author: Tors3
+version: '9.0'
+elo: 3645
+style: Balanced
+description: "Top-tier bitboard alpha-beta engine with a large embedded NNUE network (about 200 MB binary)."
+uci_options:
+  Threads: 4
+  MultiPV: 1
+license: GPL-3.0
+homepage: https://github.com/Tors3/Triumviratus
+source_repo: https://github.com/Tors3/Triumviratus
+icon: ''
+banner: ''
+recommended_for:
+- Advanced
+- Engine Tournaments
+platforms:
+  linux-x86_64:
+    engine: Triumviratus_9.0_linux_avx2-nopext
+  windows-x86_64:
+    engine: Triumviratus_9.0_windows_universal.exe
+  macos-silicon:
+    engine: Triumviratus_9.0_macos_arm
+release_assets:
+  linux-x86_64:
+    url: https://github.com/Tors3/Triumviratus/releases/download/v9.0/Triumviratus_9.0_linux_avx2-nopext
+    sha256: 8619b163fd809bf003dc27dc0c4d980cc51ae8ca4f1e799dc642b18c7b3eb053
+  windows-x86_64:
+    url: https://github.com/Tors3/Triumviratus/releases/download/v9.0/Triumviratus_9.0_windows_universal.exe
+    sha256: 00c46e5d333acbafbe5bddfbfaa4cb2fe813f08c90b1f9ad5df25f4fd9669013
+  macos-silicon:
+    url: https://github.com/Tors3/Triumviratus/releases/download/v9.0/Triumviratus_9.0_macos_arm
+    sha256: 3a531e569e8337a64359d6b39ca4a3aa983900c29af1d3eefd67f53e8eea1b83
+compliance:
+  source_ref: v9.0
+  license_url: https://raw.githubusercontent.com/Tors3/Triumviratus/v9.0/COPYING

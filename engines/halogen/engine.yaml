@@ -1,0 +1,39 @@
+id: halogen
+name: Halogen
+engine: Halogen-16.0.0-linux-x86_64-avx2
+author: Kieren Pearson
+version: '16.0.0'
+elo: 3625
+style: Balanced
+description: "Top-tier NNUE chess engine written in C++."
+uci_options:
+  Threads: 4
+  MultiPV: 1
+license: GPL-3.0
+homepage: https://github.com/KierenP/Halogen
+source_repo: https://github.com/KierenP/Halogen
+icon: ''
+banner: ''
+recommended_for:
+- Advanced
+- Engine Tournaments
+platforms:
+  linux-x86_64:
+    engine: Halogen-16.0.0-linux-x86_64-avx2
+  windows-x86_64:
+    engine: Halogen-16.0.0-windows-x86_64-avx2.exe
+  macos-silicon:
+    engine: Halogen-16.0.0-macos-arm64-neon-dotprod
+release_assets:
+  linux-x86_64:
+    url: https://github.com/KierenP/Halogen/releases/download/v16/Halogen-16.0.0-linux-x86_64-avx2
+    sha256: 26daae0d0c735319bde9b242b5a0855db396cf6737241f08a96e4e49e9bab942
+  windows-x86_64:
+    url: https://github.com/KierenP/Halogen/releases/download/v16/Halogen-16.0.0-windows-x86_64-avx2.exe
+    sha256: e780f98732d0161381406b51fc5446c237753b2615b86a88eb7c5ed2c2691d99
+  macos-silicon:
+    url: https://github.com/KierenP/Halogen/releases/download/v16/Halogen-16.0.0-macos-arm64-neon-dotprod
+    sha256: 374c1a5720d1ffc06809f3b6a08f4f80b43e1d3c026d6cb9bb8886b9d16aca82
+compliance:
+  source_ref: v16
+  license_url: https://raw.githubusercontent.com/KierenP/Halogen/v16/LICENSE

@@ -1,2 +1,2 @@
-ENGINE := monty
+ENGINE := pawnocchio
 include ../Makefile.release-import

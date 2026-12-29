@@ -1,0 +1,34 @@
+id: crystal
+name: Crystal
+engine: crystal-9-linux-x86_64
+author: Joseph Ellis
+version: '9'
+elo: 3600
+style: Analysis and puzzles
+description: "Stockfish fork tuned for the positions regular Stockfish handles badly: fortresses, zugzwang and deep mates. Well suited to puzzle solving and hard analysis."
+uci_options:
+  Threads: 4
+  Ponder: false
+  SyzygyPath: ''
+  MultiPV: 1
+license: GPL-3.0
+homepage: https://github.com/jhellis3/Stockfish
+source_repo: https://github.com/jhellis3/Stockfish
+icon: ''
+banner: ''
+recommended_for:
+- Puzzles
+- Analysis
+- Advanced
+platforms:
+  linux-x86_64:
+    engine: crystal-9-linux-x86_64
+  windows-x86_64:
+    engine: crystal9_x86-64-sse41-popcnt.exe
+release_assets:
+  windows-x86_64:
+    url: https://github.com/jhellis3/Stockfish/releases/download/v9/crystal9_x86-64-sse41-popcnt.exe
+    sha256: 90fb99f85fcdcd30dd4f9ad3709568d97b5153544fa3d4b2c1cf2c750b6ab04b
+compliance:
+  source_ref: v9
+  license_url: https://raw.githubusercontent.com/jhellis3/Stockfish/cfef06fe7542ed00a7c76d89a78dbe30bf0c5c88/Copying.txt

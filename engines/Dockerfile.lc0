@@ -31,14 +31,22 @@ RUN git clone --depth 1 --branch "$LC0_REF" https://github.com/LeelaChessZero/lc
 
 WORKDIR /src/lc0
 
+# The cpu backend links OpenBLAS statically (prefer_static): end users do not
+# have libopenblas.so.0 installed, and a dynamically linked lc0 fails to start
+# with "error while loading shared libraries". Debian's libopenblas.a is a
+# DYNAMIC_ARCH build, so it still picks the best kernels for the CPU at runtime.
 RUN set -eux; \
     case "$LC0_BACKEND" in \
-      cpu) backend_args="-Dopenblas=true -Dblas=true -Dopencl=false -Donnx=false -Dnative_arch=false -Dispc=false -Dgtest=false" ;; \
+      cpu) backend_args="-Dprefer_static=true -Dopenblas=true -Dblas=true -Dopencl=false -Donnx=false -Dnative_arch=false -Dispc=false -Dgtest=false" ;; \
       gpu) backend_args="-Dopenblas=true -Dblas=true -Dopencl=true -Donnx=false -Dnative_arch=false -Dispc=false -Dgtest=false" ;; \
       cuda) backend_args="-Dplain_cuda=true -Dcudnn=false -Dnative_cuda=false -Dopencl=false -Donnx=false -Dblas=false -Dnative_arch=false -Dispc=false -Dgtest=false" ;; \
       *) echo "Unknown LC0_BACKEND=$LC0_BACKEND" >&2; exit 2 ;; \
     esac; \
-    ./build.sh release $backend_args
+    ./build.sh release $backend_args; \
+    ldd build/release/lc0; \
+    if [ "$LC0_BACKEND" = cpu ] && ldd build/release/lc0 | grep -Eq 'openblas|gfortran'; then \
+      echo "lc0 cpu build must not depend on a system OpenBLAS" >&2; exit 1; \
+    fi
 
 RUN set -eux; \
     mkdir -p /out; \

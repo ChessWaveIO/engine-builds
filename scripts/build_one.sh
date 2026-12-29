@@ -10,7 +10,7 @@ VERSION="${3:-}"
 ENGINE_DIR="$ENGINE"
 STOCKFISH_VERSION=""
 
-if [[ "$ENGINE" =~ ^stockfish-(16|17|18)$ ]]; then
+if [[ "$ENGINE" =~ ^stockfish-(16|17|18|19)$ ]]; then
   ENGINE_DIR="stockfish"
   STOCKFISH_VERSION="${BASH_REMATCH[1]}"
 fi

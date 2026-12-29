@@ -1,0 +1,39 @@
+id: pawnocchio
+name: Pawnocchio
+engine: pawnocchio-2.0.1-linux-x86_64_v3
+author: Jonathan Hallstrom
+version: '2.0.1'
+elo: 3640
+style: Balanced
+description: "Top-tier NNUE chess engine written in Zig."
+uci_options:
+  Threads: 4
+  MultiPV: 1
+license: GPL-3.0
+homepage: https://github.com/JonathanHallstrom/pawnocchio
+source_repo: https://github.com/JonathanHallstrom/pawnocchio
+icon: ''
+banner: ''
+recommended_for:
+- Advanced
+- Engine Tournaments
+platforms:
+  linux-x86_64:
+    engine: pawnocchio-2.0.1-linux-x86_64_v3
+  windows-x86_64:
+    engine: pawnocchio-2.0.1-windows-x86_64_v3.exe
+  macos-silicon:
+    engine: pawnocchio-2.0.1-macos-aarch64-apple_m1
+release_assets:
+  linux-x86_64:
+    url: https://github.com/JonathanHallstrom/pawnocchio/releases/download/v2.0.1/pawnocchio-2.0.1-linux-x86_64_v3
+    sha256: 4c8b88c2d1f8140b738a3dbbfe65837dbe8c5ff0357f89b54031e003fa4b8fcd
+  windows-x86_64:
+    url: https://github.com/JonathanHallstrom/pawnocchio/releases/download/v2.0.1/pawnocchio-2.0.1-windows-x86_64_v3.exe
+    sha256: b43061a1fce6ae8eb83ddda3d16e19019aa4d76ade90a28cfb3120207a5a2187
+  macos-silicon:
+    url: https://github.com/JonathanHallstrom/pawnocchio/releases/download/v2.0.1/pawnocchio-2.0.1-macos-aarch64-apple_m1
+    sha256: 712e3c97af34cd0aecf57bdad31c88310391fb5421eb496d0004ec7239e4d865
+compliance:
+  source_ref: v2.0.1
+  license_url: https://raw.githubusercontent.com/JonathanHallstrom/pawnocchio/v2.0.1/LICENSE

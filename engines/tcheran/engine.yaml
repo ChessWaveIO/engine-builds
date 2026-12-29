@@ -1,0 +1,39 @@
+id: tcheran
+name: Tcheran
+engine: tcheran-v14.0-linux-x64_64-avx2
+author: tcheran-chess
+version: '14.0'
+elo: 3570
+style: Balanced
+description: "Strong NNUE chess engine written in Rust. AGPL-3.0 licensed."
+uci_options:
+  Threads: 4
+  MultiPV: 1
+license: AGPL-3.0
+homepage: https://github.com/tcheran-chess/tcheran
+source_repo: https://github.com/tcheran-chess/tcheran
+icon: ''
+banner: ''
+recommended_for:
+- Advanced
+- Engine Tournaments
+platforms:
+  linux-x86_64:
+    engine: tcheran-v14.0-linux-x64_64-avx2
+  windows-x86_64:
+    engine: tcheran-v14.0-windows-x64_64-avx2.exe
+  macos-silicon:
+    engine: tcheran-v14.0-macos
+release_assets:
+  linux-x86_64:
+    url: https://github.com/tcheran-chess/tcheran/releases/download/v14.0/tcheran-v14.0-linux-x64_64-avx2
+    sha256: 896af75b9e44440f3ac1c808f4bcdc9d713a8c7136ed261a8afcdf37d4f25d63
+  windows-x86_64:
+    url: https://github.com/tcheran-chess/tcheran/releases/download/v14.0/tcheran-v14.0-windows-x64_64-avx2.exe
+    sha256: 52889cd24033b04a7e7205eef552791ac3ee45a1214151b517ae281189cb0c4e
+  macos-silicon:
+    url: https://github.com/tcheran-chess/tcheran/releases/download/v14.0/tcheran-v14.0-macos
+    sha256: b792064c637736212ba4eb65d485b78201220acc107332dce29f8f8cd5edc1f9
+compliance:
+  source_ref: v14.0
+  license_url: https://raw.githubusercontent.com/tcheran-chess/tcheran/v14.0/LICENSE

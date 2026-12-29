@@ -5,7 +5,11 @@ STOCKFISH_REPO ?= official-stockfish/Stockfish
 STOCKFISH_16_TAG ?= sf_16.1
 STOCKFISH_17_TAG ?= sf_17
 STOCKFISH_18_TAG ?= sf_18
-STOCKFISH_ASSET_PATTERN ?= macos.*(m1|apple-silicon|arm64|aarch64)
+STOCKFISH_19_TAG ?= sf_19
+# Stockfish 19 switched to one "universal" binary per OS (runtime CPU dispatch),
+# e.g. stockfish-linux-x86-64-universal.tar.gz; older releases ship per-arch
+# assets. Each pattern below covers both naming schemes.
+STOCKFISH_ASSET_PATTERN ?= macos.*(m1|apple-silicon|arm64|aarch64|universal)
 STOCKFISH_SUFFIX ?= macos-arm64
 STOCKFISH_EXE ?=
 STOCKFISH_ONLY ?=
@@ -16,13 +20,13 @@ prep:
 	@mkdir -p $(OUT)
 	@chmod 0775 $(OUT)
 
-linux: STOCKFISH_ASSET_PATTERN = ubuntu.*x86-64.*avx2
+linux: STOCKFISH_ASSET_PATTERN = (ubuntu.*x86-64.*avx2|linux-x86-64-universal)
 linux: STOCKFISH_SUFFIX = linux-x86_64
 linux: prep download
 
 linux-nocache: linux
 
-macos-silicon: STOCKFISH_ASSET_PATTERN = macos.*(m1|apple-silicon|arm64|aarch64)
+macos-silicon: STOCKFISH_ASSET_PATTERN = macos.*(m1|apple-silicon|arm64|aarch64|universal)
 macos-silicon: STOCKFISH_SUFFIX = macos-arm64
 macos-silicon: prep download
 
@@ -36,7 +40,8 @@ download:
 	for spec in \
 		"16:$(STOCKFISH_16_TAG)" \
 		"17:$(STOCKFISH_17_TAG)" \
-		"18:$(STOCKFISH_18_TAG)"; do \
+		"18:$(STOCKFISH_18_TAG)" \
+		"19:$(STOCKFISH_19_TAG)"; do \
 		label="$${spec%%:*}"; \
 		tag="$${spec#*:}"; \
 		if [ -n "$(STOCKFISH_ONLY)" ] && [ "$$label" != "$(STOCKFISH_ONLY)" ]; then continue; fi; \
@@ -69,6 +74,8 @@ download:
 		out_name="stockfish-$$label-$(STOCKFISH_SUFFIX)$(STOCKFISH_EXE)"; \
 		cp "$$bin" "$$version_dir/$$out_name"; \
 		chmod 0755 "$$version_dir/$$out_name"; \
+		lic="$$(find "$$tmp_dir" -type f -iname 'copying*' | head -n1)"; \
+		if [ -n "$$lic" ]; then cp "$$lic" "$$version_dir/LICENSE"; fi; \
 		printf 'Downloaded from: %s\nRepository: https://github.com/%s\nRelease tag: %s\nVersion label: %s\nPlatform suffix: %s\n' "$$asset_url" "$(STOCKFISH_REPO)" "$$tag" "$$label" "$(STOCKFISH_SUFFIX)" > "$$version_dir/STOCKFISH_UPSTREAM.txt"; \
 		rm -rf "$$tmp_dir"; \
 	done; \

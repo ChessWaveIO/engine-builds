@@ -96,6 +96,9 @@ mkdir -p "$OUT"
 archive_name="${asset_url##*/}"
 archive_path="$tmp_dir/$archive_name"
 curl -fsSL "$asset_url" -o "$archive_path"
+# A raw.githubusercontent.com URL of an LFS-tracked file returns the pointer,
+# not the file: refuse to package that as an engine.
+bash "$ROOT/scripts/check_lfs.sh" "$archive_path"
 
 if command -v sha256sum >/dev/null 2>&1; then
   actual_sha256="$(sha256sum "$archive_path" | awk '{print $1}')"
@@ -162,6 +165,7 @@ while IFS=$'\t' read -r extra_path extra_name; do
   [[ -n "$extra_path" ]] || continue
   local_src="$ROOT/$extra_path"
   [[ -f "$local_src" ]] || { echo "Missing local extra path $extra_path for $ENGINE/$PLATFORM" >&2; exit 1; }
+  bash "$ROOT/scripts/check_lfs.sh" "$local_src"
   cp "$local_src" "$OUT/$extra_name"
 done < <(read_local_extra_paths)
 
