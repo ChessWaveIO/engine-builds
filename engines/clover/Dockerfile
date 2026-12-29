@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ARG CLOVER_REPO=https://github.com/lucametehau/CloverEngine
 ARG CLOVER_REF=master                  # tag/branch/SHA
 # Pick which upstream variant to ship: auto|old|avx2|avx512
-ARG CLOVER_VARIANT=auto
+ARG CLOVER_VARIANT=avx2
 
 WORKDIR /src
 RUN --mount=type=cache,target=/root/.cache/git \

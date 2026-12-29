@@ -53,16 +53,37 @@ class Engine:
                 return True, lines
 
 
+def diagnose(out_dir, binary):
+    """Context for a failure: what is actually on disk and how it is linked."""
+    path = os.path.join(out_dir, binary)
+    for cmd in (["id"], ["ls", "-la", out_dir], ["file", path], ["ldd", path]):
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+            text = (res.stdout + res.stderr).strip()
+        except Exception as exc:  # noqa: BLE001 - diagnostics only
+            text = repr(exc)
+        print(f"  $ {' '.join(cmd)}")
+        for line in text.splitlines()[:25]:
+            print(f"    {line[:200]}")
+
+
+DIAG = None
+
+
 def fail(msg, lines=()):
     print(f"FAIL: {msg}")
     for line in list(lines)[-8:]:
         print(f"    | {line[:160]}")
+    if DIAG:
+        diagnose(*DIAG)
     sys.exit(1)
 
 
 def main():
     out_dir, binary = os.path.abspath(sys.argv[1]), sys.argv[2]
     path = os.path.join(out_dir, binary)
+    global DIAG
+    DIAG = (out_dir, binary)
     try:
         eng = Engine(path, out_dir)
     except OSError as exc:
@@ -70,7 +91,7 @@ def main():
     eng.send("uci")
     ok, lines = eng.wait_for("uciok", 30)
     if not ok:
-        fail("no uciok", lines)
+        fail(f"no uciok (exit status {eng.p.poll()})", lines)
     eng.send("isready")
     ok, lines = eng.wait_for("readyok", 120)
     if not ok:

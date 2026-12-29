@@ -7,6 +7,10 @@ on:
         description: 'Release version (e.g. v1.2.3)'
         required: true
         default: v1.0.0
+      only:
+        description: 'Optional comma-separated engine ids to build (default: all)'
+        required: false
+        default: ''
       prerelease:
         description: 'Publish as a pre-release (does not become "Latest")'
         type: boolean
@@ -320,6 +324,7 @@ jobs:
           - engine: rodent
             platform: windows-x86_64
 
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.only == '' || contains(format(',{0},', inputs.only), format(',{0},', matrix.engine)) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -413,7 +418,9 @@ jobs:
     # Publish whatever built successfully even if some engine/platform matrix
     # entries failed — a single broken engine should not block the whole
     # release. Failed jobs still show red so they can be fixed incrementally.
-    if: ${{ !cancelled() }}
+    # A filtered manual run (`only`) is for testing individual engines: it
+    # builds and checks them but publishes nothing.
+    if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.only == '') }}
 
     steps:
       - name: Checkout

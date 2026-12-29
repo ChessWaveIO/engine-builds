@@ -4,7 +4,7 @@ SHELL := /bin/bash
 OUT ?= ../../out/v1.0.0/linux-x86_64/clover
 MAC_OUT ?= ../../out/v1.0.0/macos-silicon/clover
 CLOVER_REF ?= master
-CLOVER_VARIANT ?= auto   # auto|old|avx2|avx512 (Dockerfile supports this)
+CLOVER_VARIANT ?= avx2   # auto|old|avx2|avx512. avx2 runs on any CPU since ~2013; "auto" picked the avx512 build, which crashes on CPUs without AVX-512.
 
 .PHONY: prep linux linux-nocache macos-silicon clean
 
